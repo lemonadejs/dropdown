@@ -1,0 +1,69 @@
+{
+    "name": "@lemonadejs/dropdown",
+    "version": "6.0.0",
+    "description": "LemonadeJS dropdown block — select, autocomplete and picker on the Modal primitive; contract-verified, framework-agnostic.",
+    "license": "MIT",
+    "homepage": "https://lemonadejs.com/docs/plugins/dropdown/",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/lemonadejs/dropdown.git"
+    },
+    "bugs": {
+        "url": "https://github.com/lemonadejs/dropdown/issues"
+    },
+    "keywords": [
+        "dropdown",
+        "select",
+        "autocomplete",
+        "combobox",
+        "multiselect",
+        "lemonadejs",
+        "web-components"
+    ],
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        },
+        "./style.css": "./dist/style.css",
+        "./contract.json": "./contract.json"
+    },
+    "sideEffects": [
+        "**/*.css"
+    ],
+    "files": [
+        "dist",
+        "contract.json",
+        "verify.json"
+    ],
+    "scripts": {
+        "build": "node scripts/build.js && node scripts/docs.js",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "typecheck": "tsc --noEmit",
+        "dev": "node scripts/dev.js",
+        "docs": "node scripts/docs.js",
+        "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    },
+    "dependencies": {
+        "@lemonadejs/modal": "^6.0.0"
+    },
+    "peerDependencies": {
+        "lemonadejs": "^6.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^26.1.0",
+        "esbuild": "^0.24.0",
+        "jsdom": "^22.0.0",
+        "lemonadejs": "^6.0.1",
+        "typescript": "^5.6.0",
+        "vitest": "^2.1.0"
+    },
+    "publishConfig": {
+        "tag": "next"
+    }
+}
